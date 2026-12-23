@@ -1,0 +1,77 @@
+services:
+  finance-sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: ${MSSQL_ACCEPT_EULA:?Read and accept the Microsoft SQL Server container license before setting MSSQL_ACCEPT_EULA=Y}
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set a strong local MSSQL_SA_PASSWORD in .env}
+    volumes:
+      - contas-dotnet-sql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$${MSSQL_SA_PASSWORD}\" -C -Q \"SELECT 1\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        PROJECT: src/ContasLocal.Api/ContasLocal.Api.csproj
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__Finance: "Server=finance-sql,1433;Database=ContasLocal;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+      PLUGGY_CLIENT_ID: ${PLUGGY_CLIENT_ID:-}
+      PLUGGY_CLIENT_SECRET: ${PLUGGY_CLIENT_SECRET:-}
+      PLUGGY_ITEMS_JSON: '${PLUGGY_ITEMS_JSON:-[]}'
+      PLUGGY_MAX_CONNECTIONS: ${PLUGGY_MAX_CONNECTIONS:-5}
+      FRONTEND_ORIGIN: http://127.0.0.1:8081
+    depends_on:
+      finance-sql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/bin/bash", "-c", ": >/dev/tcp/127.0.0.1/8080"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    ports:
+      - "127.0.0.1:5080:8080"
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        PROJECT: src/ContasLocal.Worker/ContasLocal.Worker.csproj
+    command: ["ContasLocal.Worker.dll"]
+    environment:
+      DOTNET_ENVIRONMENT: Production
+      ConnectionStrings__Finance: "Server=finance-sql,1433;Database=ContasLocal;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+      PLUGGY_CLIENT_ID: ${PLUGGY_CLIENT_ID:-}
+      PLUGGY_CLIENT_SECRET: ${PLUGGY_CLIENT_SECRET:-}
+      PLUGGY_ITEMS_JSON: '${PLUGGY_ITEMS_JSON:-[]}'
+      PLUGGY_MAX_CONNECTIONS: ${PLUGGY_MAX_CONNECTIONS:-5}
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8081:80"
+    restart: unless-stopped
+
+volumes:
+  contas-dotnet-sql-data:

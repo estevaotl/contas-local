@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env.*
+!.env.example
+.env
+.venv/
+contas-local.db
+data/
+**/bin/
+**/obj/
+frontend/node_modules/
+frontend/dist/

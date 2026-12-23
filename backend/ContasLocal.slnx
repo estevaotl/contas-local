@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ContasLocal.Api/ContasLocal.Api.csproj" />
+    <Project Path="src/ContasLocal.Application/ContasLocal.Application.csproj" />
+    <Project Path="src/ContasLocal.Domain/ContasLocal.Domain.csproj" />
+    <Project Path="src/ContasLocal.Infrastructure/ContasLocal.Infrastructure.csproj" />
+    <Project Path="src/ContasLocal.Worker/ContasLocal.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ContasLocal.Tests/ContasLocal.Tests.csproj" />
+  </Folder>
+</Solution>
