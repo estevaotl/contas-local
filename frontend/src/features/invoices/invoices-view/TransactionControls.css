@@ -1,0 +1,251 @@
+.demo-badge {
+  color: #607d56;
+  background: #f0f6eb;
+  border-color: #dce9d2;
+}
+
+.transaction-filters {
+  display: flex;
+  gap: 9px;
+  margin: 13px 0;
+}
+
+.transaction-search,
+.category-filter {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid #e5ebe6;
+  border-radius: 7px;
+  background: #fff;
+  color: #819080;
+}
+
+.transaction-search {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.transaction-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #35443a;
+  background: transparent;
+  font-size: 14px;
+}
+
+.transaction-search input::placeholder {
+  color: #a0aaa3;
+}
+
+.category-filter {
+  flex: 0 0 auto;
+}
+
+.category-filter select {
+  min-width: 160px;
+  border: 0;
+  outline: 0;
+  color: #56665a;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.filter-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-height: 120px;
+  justify-content: center;
+  padding: 20px;
+  border: 1px dashed #dfe7dd;
+  border-radius: 9px;
+  color: #829087;
+  text-align: center;
+  font-size: 14px;
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #648455;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+.category-control {
+  min-width: 0;
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+}
+
+.category-control select {
+  max-width: 155px;
+  min-height: 31px;
+  padding: 3px 20px 3px 8px;
+  border: 1px solid #e6ece2;
+  border-radius: 5px;
+  color: #617656;
+  background: #f5f8f1;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.category-control select:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.category-control small {
+  color: #819876;
+  font-size: 10px;
+}
+
+.category-control .category-error {
+  color: #a45e51;
+}
+
+.transaction-extra {
+  margin-top: 3px;
+  color: #748273;
+  font-size: 12px;
+}
+
+.transaction-extra summary {
+  width: fit-content;
+  color: #71866a;
+  cursor: pointer;
+}
+
+.transaction-extra-content {
+  display: grid;
+  gap: 4px;
+  padding: 5px 0 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (width <= 590px) {
+  .transaction-filters {
+    flex-direction: column;
+    gap: 7px;
+    margin: 12px 0;
+  }
+
+  .transaction-search,
+  .category-filter {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .category-filter select {
+    width: 100%;
+  }
+
+  .transaction-table {
+    width: 100%;
+    min-width: 0;
+    display: block;
+  }
+
+  .transaction-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .transaction-table tbody {
+    display: grid;
+    gap: 8px;
+  }
+
+  .transaction-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 12px;
+    border: 1px solid #edf0ed;
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .transaction-table td {
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+  }
+
+  .transaction-table td:first-child {
+    grid-column: 1 / -1;
+    padding-left: 0;
+  }
+
+  .transaction-table td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .transaction-table td:nth-child(3) {
+    grid-column: 1;
+    grid-row: 3;
+    padding-left: 35px;
+  }
+
+  .transaction-table td.amount-column {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: center;
+    padding-right: 0 !important;
+    text-align: right !important;
+    font-size: 16px;
+  }
+
+  .transaction-description {
+    max-width: none;
+    font-size: 14px;
+  }
+
+  .transaction-text {
+    gap: 5px;
+  }
+
+  .category-control select {
+    max-width: 180px;
+    min-height: 35px;
+    font-size: 12px;
+  }
+
+  .transaction-extra {
+    font-size: 12px;
+  }
+}

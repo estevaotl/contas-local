@@ -1,0 +1,147 @@
+.institutions-page {
+  display: grid;
+  gap: 14px;
+}
+
+.institutions-intro {
+  padding: 17px;
+}
+
+.institutions-intro-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.institutions-intro-heading > div {
+  min-width: 0;
+}
+
+.institutions-intro-heading h2 {
+  margin: 0 0 3px;
+  color: #35443a;
+  font-family: Manrope, sans-serif;
+  font-size: 16px;
+}
+
+.institutions-intro-heading p {
+  margin: 0;
+  color: #829087;
+  font-size: 12px;
+}
+
+.institutions-intro > p {
+  margin: 13px 0 0;
+  padding-top: 11px;
+  border-top: 1px solid #edf1ed;
+  color: #77857b;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.institutions-intro code {
+  padding: 2px 4px;
+  border-radius: 4px;
+  color: #58744f;
+  background: #f2f6ee;
+  font-size: 0.95em;
+}
+
+.institutions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.institution-card {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #e5ebe6;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(39 60 45 / 2.2%);
+}
+
+.institution-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.institution-card-heading > div {
+  min-width: 0;
+}
+
+.institution-card-heading h3 {
+  margin: 0 0 3px;
+  overflow: hidden;
+  color: #35443a;
+  font-family: Manrope, sans-serif;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.institution-card-heading p {
+  margin: 0;
+  color: #8d9a90;
+  font-size: 11px;
+}
+
+.institution-state {
+  margin-left: auto;
+  padding: 5px 8px;
+  border-radius: 20px;
+  color: #5f8055;
+  background: #eff6e9;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.institution-state.institution-demo {
+  color: #85744f;
+  background: #f8f4e9;
+}
+
+.institution-account-list {
+  display: grid;
+  gap: 5px;
+  margin-top: 14px;
+  padding-top: 9px;
+  border-top: 1px solid #edf1ed;
+}
+
+.institution-account-row {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 2px;
+}
+
+.institution-account-row > span {
+  width: 27px;
+  height: 27px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  color: #819875;
+  background: #f2f6ef;
+}
+
+.institution-account-row strong {
+  min-width: 0;
+  overflow: hidden;
+  color: #59685d;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.institution-account-row small {
+  margin-left: auto;
+  color: #97a299;
+  font-size: 11px;
+}

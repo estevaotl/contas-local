@@ -1,0 +1,13 @@
+services:
+  api:
+    environment:
+      DEMO_DATA_ENABLED: "true"
+      PLUGGY_CLIENT_ID: ""
+      PLUGGY_CLIENT_SECRET: ""
+      PLUGGY_ITEMS_JSON: "[]"
+
+  worker:
+    environment:
+      PLUGGY_CLIENT_ID: ""
+      PLUGGY_CLIENT_SECRET: ""
+      PLUGGY_ITEMS_JSON: "[]"

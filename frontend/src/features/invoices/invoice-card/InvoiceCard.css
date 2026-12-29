@@ -1,0 +1,452 @@
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(230px, 0.9fr);
+  gap: 17px;
+  align-items: start;
+}
+
+.invoices-section {
+  min-width: 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 2px 0 12px;
+}
+
+.section-heading h2,
+.insight-heading h2 {
+  margin: 0 0 3px;
+  color: #2e3c34;
+  font-family: Manrope, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+  font-weight: 700;
+}
+
+.section-heading p,
+.insight-heading p {
+  margin: 0;
+  color: #a0aaa3;
+  font-size: 10px;
+}
+
+.result-count {
+  color: #87948a;
+  font-size: 10px;
+}
+
+.invoice-list {
+  display: grid;
+  gap: 11px;
+}
+
+.invoice-card {
+  overflow: hidden;
+  border: 1px solid #e5ebe6;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(39 60 45 / 2.2%);
+}
+
+.invoice-card-header {
+  width: 100%;
+  min-height: 73px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  text-align: left;
+  background: #fff;
+  cursor: pointer;
+}
+
+.invoice-card-header:hover {
+  background: #fdfefd;
+}
+
+.bank-avatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e4ecde;
+  border-radius: 10px;
+  background: #eff5e9;
+  color: #607d56;
+  font-family: Manrope, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.bank-mercado-pago .bank-avatar {
+  background: #edf5fa;
+  color: #3977a0;
+  border-color: #deebf3;
+}
+
+.bank-nubank .bank-avatar {
+  background: #f4eff8;
+  color: #8156a3;
+  border-color: #ebe2f1;
+}
+
+.bank-banco-do-brasil .bank-avatar {
+  background: #f7f4e8;
+  color: #827441;
+  border-color: #eee9d7;
+}
+
+.bank-inter .bank-avatar {
+  background: #fbf0e9;
+  color: #bd6638;
+  border-color: #f3e3d9;
+}
+
+.bank-details {
+  min-width: 90px;
+  display: grid;
+  gap: 3px;
+}
+
+.bank-details strong {
+  color: #35443a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bank-details span {
+  color: #a0aaa3;
+  font-size: 10px;
+}
+
+.invoice-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 5px 7px;
+  border: 1px solid #ebefeb;
+  border-radius: 5px;
+  background: #fbfcfb;
+  color: #839087;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.status-indicator {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #8eb679;
+}
+
+.invoice-amount {
+  min-width: 105px;
+  display: grid;
+  gap: 3px;
+  text-align: right;
+}
+
+.invoice-amount strong {
+  color: #2d3d33;
+  font-family: Manrope, sans-serif;
+  font-size: 14px;
+  letter-spacing: -0.25px;
+}
+
+.invoice-amount small {
+  color: #a0aaa3;
+  font-size: 9px;
+}
+
+.invoice-chevron {
+  flex: 0 0 auto;
+  margin-left: 1px;
+  color: #abb5ad;
+  transition: transform 0.18s ease;
+}
+
+.invoice-chevron.expanded {
+  transform: rotate(180deg);
+}
+
+.invoice-details {
+  border-top: 1px solid #eef1ee;
+}
+
+.invoice-meta-row {
+  min-height: 39px;
+  padding: 6px 15px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  border-bottom: 1px solid #f0f2f0;
+  background: #fcfdfc;
+}
+
+.invoice-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.invoice-date span {
+  color: #a1aaa3;
+  font-size: 8px;
+  letter-spacing: 0.55px;
+  font-weight: 700;
+}
+
+.invoice-date strong {
+  color: #65736a;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.currency-code {
+  margin-left: auto;
+  color: #aab3ad;
+  font-size: 8px;
+}
+
+.invoice-analysis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  padding: 12px 15px;
+  border-bottom: 1px solid #f0f2f0;
+  background: #fbfcfb;
+}
+
+.invoice-analysis-metrics {
+  display: contents;
+}
+
+.invoice-analysis-metric,
+.invoice-analysis-list {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+
+.invoice-analysis-metric span,
+.invoice-analysis-list > strong {
+  color: #98a39a;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.invoice-analysis-metric strong {
+  color: #4d6251;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.invoice-analysis-list > strong {
+  margin-bottom: 2px;
+  color: #718273;
+}
+
+.invoice-analysis-row {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+  border-top: 1px solid #edf1ed;
+  color: #7c897f;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.invoice-analysis-row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.invoice-analysis-row b {
+  flex: 0 0 auto;
+  color: #506450;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.transaction-table-wrap {
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+}
+
+.transaction-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.transaction-table th {
+  height: 29px;
+  padding: 0 10px;
+  color: #adb6af;
+  text-align: left;
+  font-size: 8px;
+  letter-spacing: 0.55px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.transaction-table th:first-child {
+  padding-left: 15px;
+}
+
+.transaction-table td {
+  height: auto;
+  padding: 8px 10px;
+  border-top: 1px solid #f1f3f1;
+  color: #758179;
+  font-size: 10px;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.transaction-table td:first-child {
+  padding-left: 15px;
+  white-space: normal;
+}
+
+.transaction-table tbody tr:hover {
+  background: #fbfdfb;
+}
+
+.transaction-cell-content {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.transaction-icon {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+  border-radius: 7px;
+  color: #829477;
+  background: #f1f5ed;
+}
+
+.transaction-text {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.transaction-description {
+  display: block;
+  max-width: 220px;
+  overflow: hidden;
+  color: #49584e;
+  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.installment-detail {
+  display: block;
+  color: #5f7857;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.installment-total,
+.transaction-meta,
+.transaction-detail {
+  display: block;
+  max-width: 100%;
+  color: #7f8c82;
+  font-size: 9px;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.transaction-meta {
+  color: #89958c;
+}
+
+.transaction-detail {
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: #f5f7f3;
+}
+
+.pending-detail {
+  color: #8b7550;
+  background: #faf7ee;
+}
+
+.forecast-detail {
+  color: #647d60;
+  background: #f2f7ee;
+  font-weight: 550;
+}
+
+.category-pill {
+  display: inline-block;
+  max-width: 100px;
+  overflow: hidden;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: #f3f5ef;
+  color: #879274;
+  font-size: 9px;
+  text-overflow: ellipsis;
+}
+
+.date-cell {
+  color: #a0aaa3 !important;
+}
+
+.date-time {
+  display: block;
+  margin-top: 2px;
+  color: #929e95;
+  font-size: 10px;
+}
+
+.amount-column {
+  text-align: right !important;
+  padding-right: 15px !important;
+}
+
+.amount-value {
+  color: #657c5c !important;
+  font-weight: 600;
+}
+
+.amount-value.expense-value {
+  color: #46564b !important;
+}
+
+.no-lines {
+  padding: 15px;
+  color: #99a49c;
+  font-size: 9px;
+}

@@ -1,15 +1,16 @@
 # Contas Local
 
-Aplicação local para acompanhar faturas de cartão e compras parceladas. A interface web consulta uma API ASP.NET Core. A API e um worker em segundo plano sincronizam dados da Pluggy e os armazenam em um SQL Server executado pelo Docker Compose.
+Aplicação local para acompanhar faturas de cartão e compras parceladas. A interface web consulta uma API ASP.NET Core. A API e um worker em segundo plano sincronizam dados da Pluggy e os armazenam em um SQL Server executado pelo Docker Compose. O projeto também inclui o CloudBeaver para acessar o SQL Server pelo navegador.
 
-O projeto foi pensado para uso individual no computador local. Ele não tem autenticação de usuários, suporte a várias pessoas nem funções para fazer pagamentos ou alterar dados bancários.
+O frontend da aplicação foi pensado para uso individual no computador local e não tem autenticação de usuários. O CloudBeaver tem login próprio e fica acessível apenas no computador local.
 
 ## O que a aplicação oferece
 
 - Faturas e lançamentos de cartão organizados por mês e instituição.
-- Categorias automáticas para os lançamentos.
+- Categorias automáticas com ajustes persistentes por estabelecimento.
 - Acompanhamento de compras parceladas, com parcelas confirmadas e saldo estimado.
 - Sincronização solicitada pela interface e processada em segundo plano.
+- Relatórios mensais de lançamentos em PDF, XLS, XLSX e CSV, gerados por fila.
 - Armazenamento no SQL Server local, com migrations aplicadas pela API na inicialização.
 
 Quando a Pluggy fornece os dados de uma fatura, o valor é apresentado como oficial. Se a instituição disponibiliza apenas os lançamentos, o total é estimado a partir deles. O agrupamento de compras parceladas usa dados como cartão, descrição, data e número de parcelas. Compras semelhantes podem ser agrupadas e precisam de conferência.
@@ -52,6 +53,7 @@ Edite o `.env` e configure os valores exigidos pelo SQL Server. Leia e aceite os
 ```dotenv
 MSSQL_ACCEPT_EULA=Y
 MSSQL_SA_PASSWORD=EscolhaUmaSenhaForte_123!
+CLOUDBEAVER_ADMIN_PASSWORD=EscolhaOutraSenhaForte
 ```
 
 As credenciais da Pluggy podem ficar vazias enquanto você não for sincronizar dados. Depois, inicie os serviços:
@@ -62,12 +64,32 @@ docker compose up --build -d
 
 Abra [http://127.0.0.1:8081](http://127.0.0.1:8081). O Compose publica a interface e a API somente no próprio computador. A API fica em `http://127.0.0.1:5080`.
 
+Para acessar e administrar o banco pelo navegador, abra [http://127.0.0.1:8978](http://127.0.0.1:8978). Entre com o usuário `contas-admin` e a senha definida em `CLOUDBEAVER_ADMIN_PASSWORD` no `.env`. Depois, crie uma conexão SQL Server com host `finance-sql`, porta `1433`, banco `ContasLocal` e o usuário/senha do SQL Server configurados no `.env`. O endereço fica vinculado a `127.0.0.1`, portanto não é publicado para outros computadores da rede.
+
 Para conferir os serviços e acompanhar os logs:
 
 ```bash
 docker compose ps
 docker compose logs -f api worker
 ```
+
+## Executar a demonstração
+
+Para abrir o projeto sem conectar uma conta bancária, use dados fictícios. Pare antes a execução padrão, se estiver ativa, porque a demonstração usa as mesmas portas locais. O projeto Compose `contas-local-demo` cria volumes próprios e não compartilha o banco da execução pessoal.
+
+```bash
+docker compose -p contas-local-demo -f docker-compose.yml -f docker-compose.demo.yml up --build -d
+```
+
+Abra [http://127.0.0.1:8081](http://127.0.0.1:8081). A demonstração inclui três meses de faturas, dois cartões e uma compra parcelada. O modo fica identificado na interface e as credenciais da Pluggy são desativadas nessa execução.
+
+Para parar a demonstração sem apagar os dados:
+
+```bash
+docker compose -p contas-local-demo -f docker-compose.yml -f docker-compose.demo.yml down
+```
+
+Para remover também o banco de demonstração e os ajustes de categoria feitos nele, acrescente `-v` ao comando `down`.
 
 Para parar os serviços sem apagar os dados:
 
@@ -99,7 +121,12 @@ Ao solicitar uma sincronização, o backend consulta contas, faturas e lançamen
 | Método | Rota | Descrição |
 | --- | --- | --- |
 | `GET` | `/api/v1/invoices?month=YYYY-MM` | Faturas e lançamentos do mês. Aceita também o filtro opcional `accountId`. |
+| `GET` | `/api/v1/institutions` | Instituições e contas armazenadas localmente. |
+| `PATCH` | `/api/v1/transactions/{id}/category` | Define uma categoria para o estabelecimento. Envie `{"category":"Mercado"}`; `null` remove a regra personalizada. |
 | `GET` | `/api/v1/installment-purchases` | Compras parceladas e estimativas de saldo. |
+| `POST` | `/api/v1/reports` | Agenda um relatório mensal. Envie `{"month":"YYYY-MM","format":"pdf|xls|xlsx|csv"}`. |
+| `GET` | `/api/v1/reports/{id}` | Consulta o estado da geração de um relatório. |
+| `GET` | `/api/v1/reports/{id}/download` | Baixa o arquivo quando a geração terminar. |
 | `GET` | `/api/v1/integrations/pluggy/status` | Estado da configuração Pluggy, sem retornar as credenciais. |
 | `POST` | `/api/v1/sync-jobs` | Agenda uma sincronização. Envie um cabeçalho `Idempotency-Key` único. |
 | `GET` | `/api/v1/sync-jobs/{id}` | Consulta o estado de uma sincronização agendada. |
@@ -125,6 +152,27 @@ npm ci
 npm run lint
 npm run build
 ```
+
+`npm run lint` executa o Oxlint no TypeScript e o Stylelint nos arquivos CSS. Para formatar os CSS, use `npm run format:css`; `npm run format:css:check` verifica o padrão do Prettier sem alterar os arquivos.
+
+Os testes E2E usam Playwright e Chromium contra uma instância isolada com dados de demonstração. Para rodar localmente, inicie a stack com portas próprias e credenciais descartáveis:
+
+```bash
+export MSSQL_ACCEPT_EULA=Y
+export MSSQL_SA_PASSWORD='ContasE2e2026Local'
+export CLOUDBEAVER_ADMIN_PASSWORD='ContasE2e2026Local'
+export API_PORT=15080
+export FRONTEND_PORT=18081
+docker compose -p contas-local-e2e -f docker-compose.yml -f docker-compose.demo.yml up --build --wait -d api worker frontend
+
+cd frontend
+npx playwright install chromium
+npm run test:e2e
+```
+
+O CI inicia e remove essa instância automaticamente. Para removê-la depois de executar localmente, volte à raiz e use `docker compose -p contas-local-e2e -f docker-compose.yml -f docker-compose.demo.yml down --volumes`.
+
+O workflow [`ci.yml`](.github/workflows/ci.yml) executa esses checks em cada push e pull request.
 
 ## Segurança e limites
 

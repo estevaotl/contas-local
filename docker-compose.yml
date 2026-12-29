@@ -29,6 +29,7 @@ services:
       PLUGGY_CLIENT_SECRET: ${PLUGGY_CLIENT_SECRET:-}
       PLUGGY_ITEMS_JSON: '${PLUGGY_ITEMS_JSON:-[]}'
       PLUGGY_MAX_CONNECTIONS: ${PLUGGY_MAX_CONNECTIONS:-5}
+      DEMO_DATA_ENABLED: ${DEMO_DATA_ENABLED:-false}
       FRONTEND_ORIGIN: http://127.0.0.1:8081
     depends_on:
       finance-sql:
@@ -40,7 +41,7 @@ services:
       retries: 12
       start_period: 30s
     ports:
-      - "127.0.0.1:5080:8080"
+      - "127.0.0.1:${API_PORT:-5080}:8080"
     restart: unless-stopped
 
   worker:
@@ -70,8 +71,26 @@ services:
       api:
         condition: service_healthy
     ports:
-      - "127.0.0.1:8081:80"
+      - "127.0.0.1:${FRONTEND_PORT:-8081}:80"
+    restart: unless-stopped
+
+  cloudbeaver:
+    image: dbeaver/cloudbeaver:latest
+    environment:
+      CB_SERVER_NAME: Contas Local
+      CB_ADMIN_NAME: contas-admin
+      CB_ADMIN_PASSWORD: ${CLOUDBEAVER_ADMIN_PASSWORD:?Set a strong local CLOUDBEAVER_ADMIN_PASSWORD in .env}
+      CLOUDBEAVER_APP_ANONYMOUS_ACCESS_ENABLED: "false"
+      CLOUDBEAVER_APP_SUPPORTS_CUSTOM_CONNECTIONS: "false"
+    volumes:
+      - contas-cloudbeaver-workspace:/opt/cloudbeaver/workspace
+    depends_on:
+      finance-sql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8978:8978"
     restart: unless-stopped
 
 volumes:
   contas-dotnet-sql-data:
+  contas-cloudbeaver-workspace:

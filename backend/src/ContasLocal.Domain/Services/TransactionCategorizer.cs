@@ -32,6 +32,19 @@ public static class TransactionCategorizer
         return amount > 0 ? "Renda" : "Outros";
     }
 
+    public static string MerchantKey(string? merchantCnpj, string? merchantName, string description)
+    {
+        var cnpj = new string((merchantCnpj ?? string.Empty).Where(char.IsDigit).ToArray());
+        if (cnpj.Length > 0)
+            return $"cnpj:{cnpj}";
+
+        var identity = string.IsNullOrWhiteSpace(merchantName) ? description : merchantName;
+        var normalizedIdentity = Normalize(identity);
+        if (normalizedIdentity.Length > 255)
+            normalizedIdentity = normalizedIdentity[..255];
+        return $"name:{normalizedIdentity}";
+    }
+
     private static string Normalize(string value)
     {
         var decomposed = value.Normalize(System.Text.NormalizationForm.FormKD);

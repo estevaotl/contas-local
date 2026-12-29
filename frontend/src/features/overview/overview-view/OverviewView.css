@@ -1,0 +1,180 @@
+.overview-page {
+  display: grid;
+  gap: 12px;
+}
+
+.overview-period {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 13px;
+  border: 1px solid #e8eeea;
+  border-radius: 8px;
+  background: #fff;
+  color: #75847a;
+  font-size: 13px;
+}
+
+.overview-period > svg {
+  color: #89a27e;
+}
+
+.overview-period strong {
+  color: #39493e;
+  font-weight: 650;
+  text-transform: capitalize;
+}
+
+.overview-period .button {
+  margin-left: auto;
+}
+
+.overview-page .summary-grid {
+  margin: 0 0 5px;
+}
+
+.overview-grid {
+  margin-top: 0;
+}
+
+.overview-invoices-card {
+  min-width: 0;
+  padding: 16px;
+}
+
+.overview-section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.overview-section-heading h2 {
+  margin: 0 0 3px;
+  color: #2e3c34;
+  font-family: Manrope, sans-serif;
+  font-size: 17px;
+}
+
+.overview-section-heading p {
+  margin: 0;
+  color: #8f9b92;
+  font-size: 12px;
+}
+
+.overview-invoice-list {
+  display: grid;
+}
+
+.overview-invoice-row {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 0;
+  border-top: 1px solid #edf1ed;
+}
+
+.overview-invoice-row .bank-avatar {
+  width: 38px;
+  height: 38px;
+  font-size: 11px;
+}
+
+.overview-invoice-name {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.overview-invoice-name strong {
+  overflow: hidden;
+  color: #35443a;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overview-invoice-name small {
+  overflow: hidden;
+  color: #89968c;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overview-invoice-amount {
+  margin-left: auto;
+  color: #35483a;
+  font-family: Manrope, sans-serif;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.overview-side {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.overview-installments-link {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid #e6ece7;
+  border-radius: 8px;
+  color: #718071;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.overview-installments-link:hover {
+  border-color: #d4e2cf;
+  background: #fbfdf9;
+}
+
+.overview-installments-icon {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #79946d;
+  background: #f0f5eb;
+}
+
+.overview-installments-link > span:nth-child(2) {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.overview-installments-link strong {
+  color: #45564a;
+  font-size: 13px;
+}
+
+.overview-installments-link small {
+  color: #8f9b92;
+  font-size: 11px;
+}
+
+.overview-installments-link > svg:last-child {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.overview-query-note {
+  color: #8e9991;
+  font-size: 12px;
+}
+
+.overview-error {
+  margin-top: 16px;
+}

@@ -1,0 +1,97 @@
+@media (width <= 850px) {
+  .overview-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .category-chart-layout {
+    grid-template-columns: minmax(150px, 0.65fr) minmax(0, 1.35fr);
+  }
+
+  .institutions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (width <= 590px) {
+  .help-button {
+    display: grid;
+  }
+
+  .overview-period {
+    gap: 5px;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+  }
+
+  .overview-period .button {
+    min-height: 34px;
+    margin-left: auto;
+  }
+
+  .overview-month-arrow {
+    width: 25px;
+    height: 25px;
+  }
+
+  .overview-chart-card {
+    padding: 13px;
+  }
+
+  .invoice-history-chart {
+    height: 190px;
+  }
+
+  .category-chart-layout {
+    grid-template-columns: minmax(112px, 0.8fr) minmax(0, 1.2fr);
+    gap: 6px;
+  }
+
+  .category-donut {
+    height: 165px;
+  }
+
+  .category-legend {
+    gap: 10px;
+  }
+
+  .category-legend-row {
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .category-legend-row strong {
+    font-size: 9px;
+  }
+
+  .overview-invoice-row {
+    gap: 8px;
+  }
+
+  .overview-invoice-amount {
+    font-size: 13px;
+  }
+
+  .overview-invoice-name strong {
+    font-size: 12px;
+  }
+
+  .overview-invoice-name small {
+    font-size: 10px;
+  }
+
+  .institutions-intro {
+    padding: 13px;
+  }
+
+  .institutions-intro > p {
+    font-size: 11px;
+  }
+
+  .institution-card {
+    padding: 12px;
+  }
+
+  .help-popover {
+    right: -4px;
+  }
+}

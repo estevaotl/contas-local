@@ -1,10 +1,12 @@
 namespace ContasLocal.Application.Invoices;
 
 public sealed record InvoiceLineDto(
+    int TransactionId,
     DateOnly PostedOn,
     string Description,
     decimal Amount,
     string Category,
+    bool IsCategoryCustom,
     string AccountName,
     int? InstallmentNumber,
     int? TotalInstallments,
@@ -65,5 +67,5 @@ public sealed record InvoiceMonthResponse(
 
 public interface IInvoiceQuery
 {
-    Task<InvoiceMonthResponse> GetMonthAsync(string month, int? accountId, CancellationToken cancellationToken);
+    Task<InvoiceMonthResponse> GetMonthAsync(string month, int? accountId, CancellationToken cancellationToken, string? institutionBank = null);
 }

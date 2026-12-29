@@ -1,0 +1,121 @@
+.overview-charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(360px, 1fr);
+  gap: 14px;
+}
+
+.overview-chart-card {
+  min-width: 0;
+  padding: 16px;
+}
+
+.overview-chart-card .overview-section-heading {
+  margin-bottom: 5px;
+}
+
+.overview-chart-card .overview-section-heading h2 {
+  font-size: 15px;
+}
+
+.overview-chart-card .overview-section-heading p {
+  font-size: 11px;
+}
+
+.invoice-history-chart {
+  width: 100%;
+  height: 205px;
+}
+
+.category-chart-layout {
+  min-height: 205px;
+  display: grid;
+  grid-template-columns: minmax(145px, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.category-donut {
+  position: relative;
+  width: 100%;
+  height: 185px;
+  min-width: 0;
+}
+
+.category-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.category-donut-center strong {
+  color: #3e5143;
+  font-family: Manrope, sans-serif;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.category-donut-center span {
+  margin-top: 3px;
+  color: #98a39a;
+  font-size: 10px;
+}
+
+.category-legend {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.category-legend-row {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #59675d;
+  font-size: 11px;
+}
+
+.category-legend-row strong {
+  flex: 0 0 auto;
+  color: #52634f;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.category-legend-name {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.category-legend-name i {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 2px;
+}
+
+.chart-empty {
+  min-height: 205px;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  color: #98a39a;
+  text-align: center;
+  font-size: 12px;
+}
+
+.chart-note {
+  margin: 2px 0 0;
+  color: #929d94;
+  font-size: 10px;
+}

@@ -1,0 +1,421 @@
+@media (width >= 1500px) {
+  .page-wrap {
+    padding-top: 42px;
+  }
+
+  .topbar {
+    height: 72px;
+  }
+
+  .invoice-card-header {
+    min-height: 79px;
+  }
+}
+
+@media (width <= 1100px) {
+  .app-shell {
+    --sidebar-width: 215px;
+  }
+
+  .sidebar {
+    width: var(--sidebar-width);
+    flex-basis: var(--sidebar-width);
+  }
+
+  .topbar {
+    padding: 0 30px;
+  }
+
+  .page-wrap {
+    padding: 30px;
+  }
+
+  .content-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(215px, 0.8fr);
+    gap: 13px;
+  }
+
+  .invoice-card-header {
+    gap: 9px;
+    padding: 11px;
+  }
+
+  .invoice-status {
+    padding: 5px;
+  }
+}
+
+@media (width <= 850px) {
+  .app-shell {
+    --sidebar-width: 68px;
+  }
+
+  .sidebar {
+    width: var(--sidebar-width);
+    flex-basis: var(--sidebar-width);
+    padding: 22px 8px 14px;
+    align-items: center;
+  }
+
+  .brand {
+    padding: 0;
+    margin: 2px 0 45px;
+  }
+
+  .brand-copy,
+  .sidebar-section-label,
+  .nav-link > span:not(.nav-pip),
+  .sidebar-divider,
+  .privacy-card,
+  .profile-copy,
+  .profile-chevron {
+    display: none;
+  }
+
+  .main-nav {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .nav-link {
+    min-height: 43px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .nav-link.active .nav-pip {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+  }
+
+  .account-nav {
+    margin-top: 6px;
+  }
+
+  .sidebar-spacer {
+    min-height: 20px;
+  }
+
+  .profile-row {
+    padding: 12px 0 0;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .topbar {
+    padding: 0 22px;
+  }
+
+  .page-wrap {
+    padding: 27px 22px 22px;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .installment-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .insights-column {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: start;
+  }
+
+  .category-card {
+    grid-row: span 2;
+  }
+
+  .last-sync {
+    align-self: start;
+  }
+}
+
+@media (width <= 590px) {
+  .app-shell {
+    --sidebar-width: 54px;
+  }
+
+  .sidebar {
+    width: var(--sidebar-width);
+    flex-basis: var(--sidebar-width);
+    padding: 18px 6px 12px;
+  }
+
+  .brand-mark {
+    width: 27px;
+    height: 27px;
+  }
+
+  .topbar {
+    height: 55px;
+    padding: 0 14px;
+  }
+
+  .topbar-right {
+    gap: 7px;
+  }
+
+  .help-button {
+    display: none;
+  }
+
+  .page-wrap {
+    padding: 23px 13px 18px;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    margin-bottom: 19px;
+  }
+
+  .page-heading h1 {
+    font-size: 27px;
+  }
+
+  .page-heading p {
+    max-width: 240px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .page-heading > .button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    overflow: hidden;
+    gap: 0;
+    font-size: 0;
+  }
+
+  .page-heading > .button svg {
+    flex: 0 0 auto;
+  }
+
+  .month-bar {
+    min-height: 48px;
+    padding: 0 7px;
+  }
+
+  .month-context {
+    display: none;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 12px 0 17px;
+  }
+
+  .summary-card {
+    min-height: 105px;
+    padding: 11px;
+  }
+
+  .summary-card:first-child {
+    grid-column: span 2;
+  }
+
+  .summary-label {
+    font-size: 7px;
+  }
+
+  .summary-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .summary-number {
+    font-size: 20px;
+  }
+
+  .summary-number.connection-number {
+    font-size: 17px;
+  }
+
+  .summary-foot {
+    font-size: 8px;
+  }
+
+  .installment-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .installment-summary .summary-card:first-child {
+    grid-column: span 2;
+  }
+
+  .installment-plan-card {
+    padding: 13px;
+  }
+
+  .summary-foot-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .section-heading h2 {
+    font-size: 13px;
+  }
+
+  .invoice-card-header {
+    min-height: 66px;
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .bank-avatar {
+    width: 31px;
+    height: 31px;
+    border-radius: 8px;
+    font-size: 8px;
+  }
+
+  .bank-details {
+    min-width: 55px;
+  }
+
+  .bank-details strong {
+    font-size: 9px;
+  }
+
+  .bank-details span {
+    max-width: 85px;
+    overflow: hidden;
+    font-size: 8px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .invoice-status {
+    display: none;
+  }
+
+  .invoice-amount {
+    min-width: 82px;
+  }
+
+  .invoice-amount strong {
+    font-size: 11px;
+  }
+
+  .invoice-amount small {
+    font-size: 7px;
+  }
+
+  .invoice-meta-row {
+    gap: 14px;
+    padding: 6px 10px;
+  }
+
+  .invoice-date {
+    gap: 5px;
+  }
+
+  .invoice-date span {
+    font-size: 6px;
+  }
+
+  .invoice-date strong {
+    font-size: 8px;
+  }
+
+  .invoice-analysis {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .invoice-analysis-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .transaction-table {
+    min-width: 420px;
+  }
+
+  .transaction-table th,
+  .transaction-table td {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+
+  .transaction-table th:first-child,
+  .transaction-table td:first-child {
+    padding-left: 9px;
+  }
+
+  .transaction-table th:last-child,
+  .transaction-table td:last-child {
+    padding-right: 9px !important;
+  }
+
+  .transaction-description,
+  .transaction-meta,
+  .transaction-detail,
+  .installment-detail,
+  .installment-total {
+    max-width: 155px;
+  }
+
+  .insights-column {
+    grid-template-columns: 1fr;
+  }
+
+  .category-card {
+    grid-row: auto;
+  }
+
+  .empty-state {
+    min-height: 330px;
+    padding: 18px 12px;
+  }
+
+  .page-footer {
+    margin-top: 22px;
+  }
+
+  .error-panel {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .error-panel .button {
+    margin-left: 42px;
+  }
+
+  .skeleton-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .skeleton-card:first-child {
+    grid-column: span 2;
+  }
+
+  .skeleton-content {
+    grid-template-columns: 1fr;
+  }
+
+  .skeleton-main {
+    height: 210px;
+  }
+
+  .skeleton-side {
+    height: 155px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

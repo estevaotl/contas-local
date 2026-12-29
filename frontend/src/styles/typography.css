@@ -1,0 +1,426 @@
+/* Keep supporting copy comfortably readable across the dashboard. */
+body {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.sidebar-section-label {
+  font-size: 11px;
+}
+
+.nav-link {
+  font-size: 15px;
+}
+
+.privacy-card strong {
+  font-size: 13px;
+}
+
+.privacy-card > span {
+  font-size: 12px;
+}
+
+.profile-copy strong {
+  font-size: 12px;
+}
+
+.profile-copy span {
+  font-size: 11px;
+}
+
+.breadcrumb {
+  font-size: 14px;
+}
+
+.local-badge {
+  font-size: 12px;
+}
+
+.eyebrow {
+  font-size: 11px;
+}
+
+.page-heading p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.button {
+  font-size: 13px;
+}
+
+.month-title {
+  font-size: 15px;
+}
+
+.month-context {
+  font-size: 12px;
+}
+
+.summary-label {
+  font-size: 11px;
+}
+
+.summary-number {
+  font-size: 30px;
+}
+
+.summary-number small {
+  font-size: 13px;
+}
+
+.summary-number.connection-number {
+  font-size: 23px;
+}
+
+.summary-foot {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.info-note,
+.sync-banner {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.section-heading h2,
+.insight-heading h2,
+.installment-section-heading h2 {
+  font-size: 20px;
+}
+
+.section-heading p,
+.insight-heading p,
+.installment-section-heading p {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.result-count {
+  font-size: 13px;
+}
+
+.bank-details strong {
+  font-size: 15px;
+}
+
+.bank-details span {
+  font-size: 13px;
+}
+
+.invoice-status {
+  font-size: 11px;
+}
+
+.invoice-amount strong {
+  font-size: 16px;
+}
+
+.invoice-amount small {
+  font-size: 11px;
+}
+
+.invoice-date span {
+  font-size: 9px;
+}
+
+.invoice-date strong {
+  font-size: 12px;
+}
+
+.currency-code {
+  font-size: 10px;
+}
+
+.transaction-table th {
+  font-size: 11px;
+}
+
+.transaction-table td {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.date-time {
+  font-size: 11px;
+}
+
+.transaction-icon {
+  width: 27px;
+  height: 27px;
+}
+
+.transaction-description {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.installment-detail {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.installment-total,
+.transaction-meta,
+.transaction-detail {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.category-pill {
+  font-size: 12px;
+}
+
+.invoice-analysis-metric span,
+.invoice-analysis-list > strong {
+  font-size: 12px;
+}
+
+.invoice-analysis-metric strong {
+  font-size: 14px;
+}
+
+.invoice-analysis-row,
+.invoice-analysis-row b {
+  font-size: 12px;
+}
+
+.installment-bank strong {
+  font-size: 13px;
+}
+
+.installment-bank small {
+  font-size: 11px;
+}
+
+.plan-status {
+  font-size: 10px;
+}
+
+.installment-plan-card h3 {
+  font-size: 15px;
+}
+
+.installment-purchase-date {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.installment-progress-label,
+.installment-progress-label strong {
+  font-size: 12px;
+}
+
+.installment-metrics span {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.installment-metrics strong {
+  font-size: 14px;
+}
+
+.installment-plan-footer {
+  font-size: 10px;
+}
+
+.installment-disclosure {
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.category-meta {
+  font-size: 13px;
+}
+
+.category-meta strong {
+  font-size: 12px;
+}
+
+.category-footer {
+  font-size: 12px;
+}
+
+.security-card strong {
+  font-size: 13px;
+}
+
+.security-card p {
+  font-size: 12px;
+}
+
+.last-sync {
+  font-size: 12px;
+}
+
+.empty-state h3,
+.installment-empty h3 {
+  font-size: 17px;
+}
+
+.empty-state > p,
+.installment-empty p,
+.category-empty {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.setup-hint,
+.setup-hint code {
+  font-size: 11px;
+}
+
+.empty-foot {
+  font-size: 11px;
+}
+
+.error-panel strong {
+  font-size: 14px;
+}
+
+.error-panel p {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.page-footer {
+  font-size: 11px;
+}
+
+@media (width <= 850px) {
+  .page-heading p {
+    font-size: 13px;
+  }
+
+  .summary-foot {
+    font-size: 11px;
+  }
+}
+
+@media (width <= 590px) {
+  .page-heading p {
+    max-width: 250px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .month-title {
+    font-size: 13px;
+  }
+
+  .summary-label {
+    font-size: 9px;
+    letter-spacing: 0.45px;
+  }
+
+  .summary-number {
+    font-size: 24px;
+  }
+
+  .summary-number.connection-number {
+    font-size: 19px;
+  }
+
+  .summary-foot {
+    font-size: 10px;
+  }
+
+  .section-heading h2 {
+    font-size: 16px;
+  }
+
+  .section-heading p,
+  .result-count {
+    font-size: 11px;
+  }
+
+  .bank-details strong {
+    font-size: 12px;
+  }
+
+  .bank-details span {
+    font-size: 10px;
+  }
+
+  .invoice-amount strong {
+    font-size: 13px;
+  }
+
+  .invoice-amount small {
+    font-size: 9px;
+  }
+
+  .invoice-date span {
+    font-size: 8px;
+  }
+
+  .invoice-date strong {
+    font-size: 10px;
+  }
+
+  .transaction-table {
+    min-width: 460px;
+  }
+
+  .transaction-table th {
+    font-size: 9px;
+  }
+
+  .transaction-table td {
+    font-size: 11px;
+  }
+
+  .date-time {
+    font-size: 10px;
+  }
+
+  .transaction-description {
+    font-size: 12px;
+  }
+
+  .transaction-meta,
+  .transaction-detail,
+  .installment-detail,
+  .installment-total {
+    max-width: 175px;
+    font-size: 10px;
+  }
+
+  .invoice-analysis-metric span,
+  .invoice-analysis-list > strong,
+  .invoice-analysis-row,
+  .invoice-analysis-row b {
+    font-size: 10px;
+  }
+
+  .installment-plan-card h3 {
+    font-size: 14px;
+  }
+
+  .installment-purchase-date {
+    font-size: 11px;
+  }
+
+  .installment-metrics span {
+    font-size: 10px;
+  }
+
+  .installment-metrics strong {
+    font-size: 12px;
+  }
+
+  .installment-disclosure {
+    font-size: 10px;
+  }
+
+  .category-meta {
+    font-size: 11px;
+  }
+
+  .category-footer,
+  .security-card p,
+  .last-sync {
+    font-size: 10px;
+  }
+}

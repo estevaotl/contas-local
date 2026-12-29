@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend · .NET 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore backend/ContasLocal.slnx
+      - run: dotnet build backend/ContasLocal.slnx --configuration Release --no-restore
+      - run: dotnet test backend/ContasLocal.slnx --configuration Release --no-build
+
+  frontend:
+    name: Frontend · Node 24
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  e2e:
+    name: E2E · Playwright
+    runs-on: ubuntu-latest
+    env:
+      MSSQL_ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Contas_E2E_2026!Only"
+      CLOUDBEAVER_ADMIN_PASSWORD: "Contas_E2E_2026!Only"
+      API_PORT: "15080"
+      FRONTEND_PORT: "18081"
+      PLAYWRIGHT_BASE_URL: http://127.0.0.1:18081
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: docker compose -p contas-local-e2e -f docker-compose.yml -f docker-compose.demo.yml up --build --wait --wait-timeout 180 -d api worker frontend
+      - run: npm run test:e2e
+        working-directory: frontend
+      - if: always()
+        run: docker compose -p contas-local-e2e -f docker-compose.yml -f docker-compose.demo.yml down --volumes --remove-orphans
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: frontend/test-results/
+          if-no-files-found: ignore
+          retention-days: 7

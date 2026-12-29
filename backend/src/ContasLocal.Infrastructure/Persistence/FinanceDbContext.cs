@@ -9,6 +9,8 @@ public sealed class FinanceDbContext(DbContextOptions<FinanceDbContext> options)
     public DbSet<FinancialTransaction> Transactions => Set<FinancialTransaction>();
     public DbSet<Invoice> Invoices => Set<Invoice>();
     public DbSet<SyncJob> SyncJobs => Set<SyncJob>();
+    public DbSet<MerchantCategoryRule> MerchantCategoryRules => Set<MerchantCategoryRule>();
+    public DbSet<ReportJob> ReportJobs => Set<ReportJob>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -126,6 +128,32 @@ public sealed class FinanceDbContext(DbContextOptions<FinanceDbContext> options)
             entity.Property(job => job.Status).HasConversion<int>();
             entity.Property(job => job.LastError).HasMaxLength(500);
             entity.HasIndex(job => job.IdempotencyKey).IsUnique();
+            entity.HasIndex(job => job.PublicId).IsUnique();
+            entity.HasIndex(job => new { job.Status, job.AvailableAtUtc, job.CreatedAtUtc });
+        });
+
+        modelBuilder.Entity<MerchantCategoryRule>(entity =>
+        {
+            entity.ToTable("MerchantCategoryRules");
+            entity.HasKey(rule => rule.Id);
+            entity.Property(rule => rule.MerchantKey).HasMaxLength(260).IsRequired();
+            entity.Property(rule => rule.MerchantName).HasMaxLength(160).IsRequired();
+            entity.Property(rule => rule.Category).HasMaxLength(80).IsRequired();
+            entity.HasIndex(rule => rule.MerchantKey).IsUnique();
+        });
+
+        modelBuilder.Entity<ReportJob>(entity =>
+        {
+            entity.ToTable("ReportJobs");
+            entity.HasKey(job => job.Id);
+            entity.Property(job => job.Month).HasMaxLength(7).IsRequired();
+            entity.Property(job => job.Format).HasMaxLength(4).IsRequired();
+            entity.Property(job => job.InstitutionBank).HasMaxLength(80);
+            entity.Property(job => job.Status).HasConversion<int>();
+            entity.Property(job => job.LastError).HasMaxLength(500);
+            entity.Property(job => job.FileName).HasMaxLength(260);
+            entity.Property(job => job.ContentType).HasMaxLength(120);
+            entity.Property(job => job.Content).HasColumnType("varbinary(max)");
             entity.HasIndex(job => job.PublicId).IsUnique();
             entity.HasIndex(job => new { job.Status, job.AvailableAtUtc, job.CreatedAtUtc });
         });
