@@ -42,8 +42,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       MSSQL_ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: "Contas_E2E_2026!Only"
-      CLOUDBEAVER_ADMIN_PASSWORD: "Contas_E2E_2026!Only"
       API_PORT: "15080"
       FRONTEND_PORT: "18081"
       PLAYWRIGHT_BASE_URL: http://127.0.0.1:18081
@@ -58,6 +56,10 @@ jobs:
         working-directory: frontend
       - run: npx playwright install --with-deps chromium
         working-directory: frontend
+      - name: Generate disposable E2E credentials
+        run: |
+          echo "MSSQL_SA_PASSWORD=E2e$(openssl rand -hex 24)!aA1" >> "$GITHUB_ENV"
+          echo "CLOUDBEAVER_ADMIN_PASSWORD=Cb$(openssl rand -hex 24)!aA1" >> "$GITHUB_ENV"
       - run: docker compose -p contas-local-e2e -f docker-compose.yml -f docker-compose.demo.yml up --build --wait --wait-timeout 180 -d api worker frontend
       - run: npm run test:e2e
         working-directory: frontend
